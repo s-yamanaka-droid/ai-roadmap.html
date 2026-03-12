@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIスキルロードマップ 2025</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: #1e1e2e;
+    --accent1: #6366f1;
+    --accent2: #a855f7;
+    --accent3: #06b6d4;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --pink: #ec4899;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    margin: 40px auto 0;
+    max-width: 700px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: white;
+  }
+
+  /* SECTION */
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-top: 48px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ========== TOOLS ========== */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .tool-card:hover { transform: translateY(-3px); border-color: var(--accent1); }
+
+  .tool-top-bar {
+    height: 4px;
+    width: 100%;
+  }
+  .tool-card.chatgpt .tool-top-bar { background: linear-gradient(90deg, #10a37f, #1a7f64); }
+  .tool-card.gemini .tool-top-bar { background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853); }
+  .tool-card.claude .tool-top-bar { background: linear-gradient(90deg, #cc785c, #e8a87c); }
+  .tool-card.perplexity .tool-top-bar { background: linear-gradient(90deg, #20b2aa, #00ced1); }
+  .tool-card.genspark .tool-top-bar { background: linear-gradient(90deg, #ff6b6b, #ffd93d); }
+
+  .tool-body { padding: 20px 22px 22px; }
+
+  .tool-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .tool-name-row { display: flex; align-items: center; gap: 10px; }
+
+  .tool-icon {
+    width: 40px; height: 40px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .tool-card.chatgpt .tool-icon { background: rgba(16,163,127,0.15); }
+  .tool-card.gemini .tool-icon { background: rgba(66,133,244,0.15); }
+  .tool-card.claude .tool-icon { background: rgba(204,120,92,0.15); }
+  .tool-card.perplexity .tool-icon { background: rgba(32,178,170,0.15); }
+  .tool-card.genspark .tool-icon { background: rgba(255,107,107,0.15); }
+
+  .tool-name { font-size: 17px; font-weight: 700; }
+  .tool-maker { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .price-tags { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+
+  .price-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .price-tag.free { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .price-tag.paid { background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+  .price-tag.ent  { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+
+  .tool-desc { font-size: 12.5px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
+
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+  .tag {
+    font-size: 11px; padding: 2px 9px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+
+  /* 強み・弱み */
+  .pros-cons {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
+  }
+  .pros, .cons {
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .pros { background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.15); }
+  .cons { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.15); }
+  .pros-title { font-size: 10px; color: var(--green); letter-spacing: 1.5px; font-family: 'Space Mono',monospace; margin-bottom: 6px; }
+  .cons-title { font-size: 10px; color: #f87171; letter-spacing: 1.5px; font-family: 'Space Mono',monospace; margin-bottom: 6px; }
+  .pros ul, .cons ul { list-style: none; }
+  .pros ul li, .cons ul li { font-size: 11.5px; color: #94a3b8; line-height: 1.7; }
+  .pros ul li::before { content: '+ '; color: var(--green); font-weight: 700; }
+  .cons ul li::before { content: '- '; color: #f87171; font-weight: 700; }
+
+  /* こんな人向け */
+  .for-whom {
+    background: rgba(99,102,241,0.07);
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .for-whom-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent1); font-family: 'Space Mono',monospace; margin-bottom: 5px; }
+  .for-whom-text { font-size: 12px; color: #94a3b8; line-height: 1.65; }
+
+  /* 最初の一歩 */
+  .first-step {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .first-step-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-family: 'Space Mono',monospace; margin-bottom: 5px; }
+  .first-step-text { font-size: 12px; color: #94a3b8; line-height: 1.65; }
+
+  /* COMPARE TABLE */
+  .compare-table-wrap {
+    margin-top: 40px; overflow-x: auto;
+    border-radius: 14px; border: 1px solid var(--border);
+  }
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 12.5px; min-width: 750px;
+  }
+  .compare-table th {
+    background: var(--surface); padding: 13px 14px;
+    text-align: left; font-weight: 700; font-size: 11px;
+    letter-spacing: 0.5px; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(30,30,46,0.6);
+    vertical-align: middle;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(99,102,241,0.04); }
+
+  .check { color: var(--green); }
+  .cross { color: #ef4444; }
+  .partial { color: var(--gold); }
+
+  /* ========== ROADMAP ========== */
+  .phase-wrap {
+    margin-top: 40px;
+  }
+
+  .phase-block {
+    margin-bottom: 48px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent1);
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .phase-title { font-size: 19px; font-weight: 700; }
+  .phase-duration { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .phase-goal {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-left: 2px solid var(--accent1);
+    background: rgba(99,102,241,0.04);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .step-card:hover { border-color: rgba(99,102,241,0.4); }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .step-icon { font-size: 22px; margin-bottom: 8px; }
+  .step-title { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+  .step-desc { font-size: 11.5px; color: var(--muted); line-height: 1.72; margin-bottom: 10px; }
+
+  /* プロンプト例 */
+  .prompt-example {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+  .prompt-label {
+    font-size: 9px; letter-spacing: 2px; color: var(--accent3);
+    font-family: 'Space Mono', monospace; margin-bottom: 4px;
+  }
+  .prompt-text {
+    font-size: 11px; color: #94a3b8; line-height: 1.6;
+    font-style: italic;
+  }
+
+  .step-tool {
+    display: inline-block;
+    font-size: 10px; padding: 2px 8px; border-radius: 3px;
+    background: rgba(99,102,241,0.1); color: #a5b4fc;
+    border: 1px solid rgba(99,102,241,0.2);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* チェックリスト */
+  .checklist {
+    margin-top: 10px;
+    list-style: none;
+  }
+  .checklist li {
+    font-size: 11.5px;
+    color: #94a3b8;
+    line-height: 1.8;
+    padding-left: 16px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: '□';
+    position: absolute;
+    left: 0;
+    color: var(--accent1);
+    font-size: 12px;
+  }
+
+  /* PHASE connector */
+  .phase-connector {
+    display: flex;
+    justify-content: center;
+    margin: -20px 0 20px;
+    color: var(--muted);
+    font-size: 20px;
+  }
+
+  /* ========== USECASES ========== */
+  .usecase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .usecase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: transform 0.2s;
+  }
+  .usecase-card:hover { transform: translateY(-3px); }
+
+  .usecase-category {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Space Mono', monospace; margin-bottom: 9px;
+  }
+  .usecase-category.web { color: var(--accent3); }
+  .usecase-category.sns { color: var(--pink); }
+  .usecase-category.ec  { color: var(--gold); }
+  .usecase-category.ai  { color: var(--accent2); }
+
+  .usecase-title { font-size: 15.5px; font-weight: 700; margin-bottom: 9px; }
+  .usecase-desc { font-size: 12px; color: var(--muted); line-height: 1.75; margin-bottom: 12px; }
+
+  .workflow-steps {
+    display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px;
+  }
+  .wf-step {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 11.5px; color: #94a3b8;
+  }
+  .wf-num {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    color: var(--accent1); background: rgba(99,102,241,0.12);
+    border-radius: 3px; padding: 1px 5px; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .usecase-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .usecase-tool-tag {
+    font-size: 11px; padding: 2px 9px; border-radius: 20px;
+    background: var(--bg); border: 1px solid var(--border); color: #94a3b8;
+  }
+
+  .income-badge {
+    display: inline-block; font-size: 11px; padding: 3px 9px;
+    border-radius: 4px; font-weight: 700; margin-top: 2px;
+  }
+  .income-badge.starter { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+  .income-badge.growth  { background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.2); }
+  .income-badge.scale   { background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid rgba(245,158,11,0.2); }
+
+  /* ========== FAQ ========== */
+  .faq-list { margin-top: 40px; display: flex; flex-direction: column; gap: 8px; }
+
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%; text-align: left; padding: 16px 20px;
+    background: none; border: none; color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif; font-size: 13.5px;
+    font-weight: 600; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+  }
+  .faq-q:hover { background: rgba(99,102,241,0.05); }
+
+  .faq-arrow {
+    font-size: 12px; color: var(--accent1);
+    transition: transform 0.25s; flex-shrink: 0;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    padding: 0 20px;
+    font-size: 13px; color: var(--muted); line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 600px; padding: 0 20px 16px; }
+
+  footer {
+    text-align: center;
+    padding: 48px 0 40px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-badge">AI SKILL ROADMAP 2025</div>
+    <h1>未経験から<br>AIマーケターへ</h1>
+    <p class="subtitle">Web・SNS・EC — AIを武器に、ゼロから収益化するための完全ガイド</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('tools')">🛠 ツール比較</button>
+      <button class="tab" onclick="switchTab('roadmap')">🗺 ロードマップ</button>
+      <button class="tab" onclick="switchTab('usecases')">💡 活用シーン</button>
+      <button class="tab" onclick="switchTab('faq')">❓ よくある疑問</button>
+    </div>
+  </header>
+
+  <!-- ===== TOOLS TAB ===== -->
+  <div class="section active" id="tools">
+    <div class="section-label">主要5ツール — 料金・特徴・強み・弱み・使い分け</div>
+
+    <div class="tools-grid">
+
+      <!-- ChatGPT -->
+      <div class="tool-card chatgpt">
+        <div class="tool-top-bar"></div>
+        <div class="tool-body">
+          <div class="tool-header">
+            <div class="tool-name-row">
+              <div class="tool-icon">🤖</div>
+              <div>
+                <div class="tool-name">ChatGPT</div>
+                <div class="tool-maker">by OpenAI</div>
+              </div>
+            </div>
+            <div class="price-tags">
+              <span class="price-tag free">無料</span>
+              <span class="price-tag paid">Plus $20/月</span>
+              <span class="price-tag ent">Team $25〜/月</span>
+            </div>
+          </div>
+          <p class="tool-desc">世界で最も有名なAI。GPT-4oを搭載し、テキスト・画像・音声・コードに対応。カスタムGPT（自分専用AI）を作って配布することもできる。</p>
+          <div class="tool-tags">
+            <span class="tag">汎用AI</span>
+            <span class="tag">画像生成(DALL-E)</span>
+            <span class="tag">コード実行</span>
+            <span class="tag">カスタムGPT</span>
+            <span class="tag">音声対話</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <div class="pros-title">STRENGTHS</div>
+              <ul>
+                <li>知名度No.1で情報豊富</li>
+                <li>画像生成が使いやすい</li>
+                <li>カスタムGPTで自動化</li>
+                <li>音声でリアルタイム会話</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="cons-title">WEAKNESSES</div>
+              <ul>
+                <li>無料版は応答制限あり</li>
+                <li>長文の文章品質はやや劣る</li>
+                <li>ドル建てで割高感</li>
+              </ul>
+            </div>
+          </div>
+          <div class="for-whom">
+            <div class="for-whom-label">こんな人に最適</div>
+            <div class="for-whom-text">「とにかく最初の1本」を試したい人。画像生成もテキストも一つのツールで完結させたい初心者。</div>
+          </div>
+          <div class="first-step">
+            <div class="first-step-label">最初の一歩</div>
+            <div class="first-step-text">chat.openai.com でGoogleアカウント登録 → 「日本語で自己紹介して」と話しかけてみる</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gemini -->
+      <div class="tool-card gemini">
+        <div class="tool-top-bar"></div>
+        <div class="tool-body">
+          <div class="tool-header">
+            <div class="tool-name-row">
+              <div class="tool-icon">✨</div>
+              <div>
+                <div class="tool-name">Gemini</div>
+                <div class="tool-maker">by Google</div>
+              </div>
+            </div>
+            <div class="price-tags">
+              <span class="price-tag free">無料</span>
+              <span class="price-tag paid">Advanced ¥2,900/月</span>
+            </div>
+          </div>
+          <p class="tool-desc">Google製AI。GmailやDocs・Sheetsと直接連携できるのが最大の強み。Googleアカウントがあれば今すぐ無料で始められる。</p>
+          <div class="tool-tags">
+            <span class="tag">Google連携</span>
+            <span class="tag">日本語品質高</span>
+            <span class="tag">動画・画像理解</span>
+            <span class="tag">長文処理</span>
+            <span class="tag">円建て</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <div class="pros-title">STRENGTHS</div>
+              <ul>
+                <li>Google Workspace連携</li>
+                <li>円建てで料金わかりやすい</li>
+                <li>Googleアカウントで即登録</li>
+                <li>最新情報の検索が得意</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="cons-title">WEAKNESSES</div>
+              <ul>
+                <li>画像生成が他社に劣る</li>
+                <li>クリエイティブ文章は弱め</li>
+                <li>応答が保守的になりやすい</li>
+              </ul>
+            </div>
+          </div>
+          <div class="for-whom">
+            <div class="for-whom-label">こんな人に最適</div>
+            <div class="for-whom-text">すでにGmailやGoogleドライブを使っている人。業務のメール・資料作成をすぐにAI化したい人。</div>
+          </div>
+          <div class="first-step">
+            <div class="first-step-label">最初の一歩</div>
+            <div class="first-step-text">gemini.google.com をGoogleアカウントで開く → 「このメールの返信を書いて」とGmailで試す</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claude -->
+      <div class="tool-card claude">
+        <div class="tool-top-bar"></div>
+        <div class="tool-body">
+          <div class="tool-header">
+            <div class="tool-name-row">
+              <div class="tool-icon">🔮</div>
+              <div>
+                <div class="tool-name">Claude</div>
+                <div class="tool-maker">by Anthropic</div>
+              </div>
+            </div>
+            <div class="price-tags">
+              <span class="price-tag free">無料（制限あり）</span>
+              <span class="price-tag paid">Pro $20/月</span>
+              <span class="price-tag ent">Team $30/月</span>
+            </div>
+          </div>
+          <p class="tool-desc">文章品質・長文処理に特化した「書くAI」。LP・ブログ・提案書などの長文制作に最強。Artifacts機能でHTMLやアプリをその場でプレビューしながら作れる。</p>
+          <div class="tool-tags">
+            <span class="tag">長文ライティング◎</span>
+            <span class="tag">Artifacts（HTML生成）</span>
+            <span class="tag">コード生成</span>
+            <span class="tag">Projects機能</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <div class="pros-title">STRENGTHS</div>
+              <ul>
+                <li>文章の品質が最高水準</li>
+                <li>HTMLのLP・アプリ即生成</li>
+                <li>長い文脈を保持できる</li>
+                <li>倫理設計が丁寧で安全</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="cons-title">WEAKNESSES</div>
+              <ul>
+                <li>無料版は1日の利用制限あり</li>
+                <li>画像生成機能がない</li>
+                <li>リアルタイム検索が弱い</li>
+              </ul>
+            </div>
+          </div>
+          <div class="for-whom">
+            <div class="for-whom-label">こんな人に最適</div>
+            <div class="for-whom-text">LP・ブログ・提案書など「読まれる文章」を量産したい人。HTMLのサイトやアプリをコードなしで作りたい人。</div>
+          </div>
+          <div class="first-step">
+            <div class="first-step-label">最初の一歩</div>
+            <div class="first-step-text">claude.ai でアカウント作成 → 「私のサービスのLPをHTMLで作って」と頼んでみる</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perplexity -->
+      <div class="tool-card perplexity">
+        <div class="tool-top-bar"></div>
+        <div class="tool-body">
+          <div class="tool-header">
+            <div class="tool-name-row">
+              <div class="tool-icon">🔍</div>
+              <div>
+                <div class="tool-name">Perplexity</div>
+                <div class="tool-maker">by Perplexity AI</div>
+              </div>
+            </div>
+            <div class="price-tags">
+              <span class="price-tag free">無料</span>
+              <span class="price-tag paid">Pro $20/月</span>
+            </div>
+          </div>
+          <p class="tool-desc">「AIによるWeb検索」の先駆け。リアルタイム情報を出典付きで回答するため、情報の信頼性が高い。Googleリサーチの代替として使う「調べ物専用AI」。</p>
+          <div class="tool-tags">
+            <span class="tag">リアルタイム検索</span>
+            <span class="tag">出典・ソース明示</span>
+            <span class="tag">競合調査</span>
+            <span class="tag">最新トレンド</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <div class="pros-title">STRENGTHS</div>
+              <ul>
+                <li>出典が常に表示される</li>
+                <li>最新情報を即座に取得</li>
+                <li>無料版でも十分使える</li>
+                <li>競合・市場調査に最強</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="cons-title">WEAKNESSES</div>
+              <ul>
+                <li>文章生成・創作は苦手</li>
+                <li>コード・LP作成はできない</li>
+                <li>長い対話には向かない</li>
+              </ul>
+            </div>
+          </div>
+          <div class="for-whom">
+            <div class="for-whom-label">こんな人に最適</div>
+            <div class="for-whom-text">競合調査・業界リサーチを効率化したい人。「Googleで調べるより早く、確かな情報が欲しい」人。</div>
+          </div>
+          <div class="first-step">
+            <div class="first-step-label">最初の一歩</div>
+            <div class="first-step-text">perplexity.ai でアカウント不要 → 「2025年のInstagramマーケティングのトレンドは？」と聞いてみる</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GenSpark -->
+      <div class="tool-card genspark">
+        <div class="tool-top-bar"></div>
+        <div class="tool-body">
+          <div class="tool-header">
+            <div class="tool-name-row">
+              <div class="tool-icon">⚡</div>
+              <div>
+                <div class="tool-name">GenSpark</div>
+                <div class="tool-maker">by GenSpark AI</div>
+              </div>
+            </div>
+            <div class="price-tags">
+              <span class="price-tag free">無料（β）</span>
+              <span class="price-tag paid">Pro $10〜/月</span>
+            </div>
+          </div>
+          <p class="tool-desc">AIが自律的に動いて複数サイトを調査・分析・まとめまで自動でやってくれる「エージェント型AI」。複雑な調査をワンクリックで完了できる次世代ツール。</p>
+          <div class="tool-tags">
+            <span class="tag">AIエージェント</span>
+            <span class="tag">深掘りリサーチ</span>
+            <span class="tag">スライド自動生成</span>
+            <span class="tag">複数ソース横断</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <div class="pros-title">STRENGTHS</div>
+              <ul>
+                <li>「調べてまとめる」を自動化</li>
+                <li>プレゼン資料も自動生成</li>
+                <li>複数AIモデルを組み合わせ</li>
+                <li>β版でほぼ無料</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="cons-title">WEAKNESSES</div>
+              <ul>
+                <li>β版でまだ不安定な部分も</li>
+                <li>日本語コンテンツは精度差あり</li>
+                <li>細かい指示の制御が難しい</li>
+              </ul>
+            </div>
+          </div>
+          <div class="for-whom">
+            <div class="for-whom-label">こんな人に最適</div>
+            <div class="for-whom-text">競合リサーチや業界調査に時間がかかっていた人。「資料作成を自動化したい」と感じている人。</div>
+          </div>
+          <div class="first-step">
+            <div class="first-step-label">最初の一歩</div>
+            <div class="first-step-text">genspark.ai でアカウント作成 → 「競合他社3社を比較したレポートを作って」と指示してみる</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Compare Table -->
+    <div class="section-label">一覧比較表</div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>ツール</th>
+            <th>無料プラン</th>
+            <th>有料料金</th>
+            <th>日本語品質</th>
+            <th>画像生成</th>
+            <th>Web検索</th>
+            <th>HTML/LP作成</th>
+            <th>Google連携</th>
+            <th>初心者おすすめ度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ChatGPT</strong></td>
+            <td><span class="check">◎ 充実</span></td>
+            <td>$20〜/月</td>
+            <td><span class="check">◎</span></td>
+            <td><span class="check">◎ DALL-E</span></td>
+            <td><span class="check">○</span></td>
+            <td><span class="check">◎</span></td>
+            <td><span class="cross">✗</span></td>
+            <td>⭐⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini</strong></td>
+            <td><span class="check">◎ 充実</span></td>
+            <td>¥2,900/月</td>
+            <td><span class="check">◎</span></td>
+            <td><span class="partial">△</span></td>
+            <td><span class="check">◎</span></td>
+            <td><span class="partial">○</span></td>
+            <td><span class="check">◎ 最強</span></td>
+            <td>⭐⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><strong>Claude</strong></td>
+            <td><span class="partial">△ 制限あり</span></td>
+            <td>$20/月</td>
+            <td><span class="check">◎</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="partial">△</span></td>
+            <td><span class="check">◎ 最強</span></td>
+            <td><span class="cross">✗</span></td>
+            <td>⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><strong>Perplexity</strong></td>
+            <td><span class="check">◎ 充実</span></td>
+            <td>$20/月</td>
+            <td><span class="partial">○</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="check">◎ 専門</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+            <td>⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><strong>GenSpark</strong></td>
+            <td><span class="check">◎ β版</span></td>
+            <td>$10〜/月</td>
+            <td><span class="partial">○</span></td>
+            <td><span class="partial">△</span></td>
+            <td><span class="check">○</span></td>
+            <td><span class="partial">○</span></td>
+            <td><span class="cross">✗</span></td>
+            <td>⭐⭐⭐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 20px; padding: 16px 20px; background: rgba(99,102,241,0.07); border: 1px solid rgba(99,102,241,0.15); border-radius: 10px;">
+      <p style="font-size: 13px; color: #94a3b8; line-height: 1.8;">
+        💡 <strong style="color:#a5b4fc">コスパ最強の組み合わせ（月2,900円〜）：</strong>
+        Gemini無料（Google連携・日常業務）+ Perplexity無料（競合調査）+ Claude無料（LP・記事作成）の3つを無料で使い分け。慣れてきたらGemini Advanced（¥2,900/月）かClaude Pro（$20）のどちらかに絞って課金するのが最効率。
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== ROADMAP TAB ===== -->
+  <div class="section" id="roadmap">
+    <div class="section-label">完全未経験から収益化までの全ステップ</div>
+
+    <div class="phase-wrap">
+
+      <!-- PHASE 0 -->
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-num">PHASE 0</span>
+          <span class="phase-title">AIとの初対話 — まず触れる</span>
+          <span class="phase-duration">1〜2週間</span>
+        </div>
+        <div class="phase-goal">🎯 目標：5つのツールに全部ログインして、「AIに話しかけること」への心理的ハードルをゼロにする</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <div class="step-icon">🔑</div>
+            <div class="step-title">全ツールに無料登録</div>
+            <div class="step-desc">ChatGPT・Gemini・Claude・Perplexity・GenSparkのアカウントを全て作成。費用ゼロで始められる。</div>
+            <ul class="checklist">
+              <li>ChatGPT（chat.openai.com）</li>
+              <li>Gemini（gemini.google.com）</li>
+              <li>Claude（claude.ai）</li>
+              <li>Perplexity（perplexity.ai）</li>
+              <li>GenSpark（genspark.ai）</li>
+            </ul>
+            <span class="step-tool" style="margin-top:10px;display:inline-block">全ツール無料</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <div class="step-icon">💬</div>
+            <div class="step-title">同じ質問を5ツールに聞く</div>
+            <div class="step-desc">「私はAI初心者です。まず何から始めればいいですか？」を全ツールに送って、回答の違いを体感する。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">試しに使えるプロンプト</div>
+              <div class="prompt-text">「私はAIを使ったことがない初心者です。ウェブマーケターになりたいのですが、最初に何をすればいいですか？」</div>
+            </div>
+            <span class="step-tool">全ツール</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <div class="step-icon">✍️</div>
+            <div class="step-title">プロンプトの4要素を覚える</div>
+            <div class="step-desc">AIへの指示は「①役割 ②背景 ③依頼内容 ④出力形式」の4要素で書くと精度が上がる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">4要素プロンプトの例</div>
+              <div class="prompt-text">「あなたはプロのコピーライターです（役割）。私は未経験でInstagram運用を始めます（背景）。自己紹介投稿の文章を書いてください（依頼）。200文字以内で（形式）」</div>
+            </div>
+            <span class="step-tool">Gemini / ChatGPT</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 04</div>
+            <div class="step-icon">🧠</div>
+            <div class="step-title">「AIは道具」と割り切る</div>
+            <div class="step-desc">AIは完璧ではない。間違えることもある。「優秀なアルバイト」に指示する感覚で使うのが正解。失敗しても何度でも「やり直して」と言えばOK。</div>
+            <ul class="checklist">
+              <li>出力が微妙でも「もっと〇〇に書き直して」と続ける</li>
+              <li>1回で完成を求めない</li>
+              <li>AIと「会話」する感覚で使う</li>
+            </ul>
+            <span class="step-tool">全ツール</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-connector">↓</div>
+
+      <!-- PHASE 1 -->
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-num">PHASE 1</span>
+          <span class="phase-title">Webマーケティング基礎 × AI</span>
+          <span class="phase-duration">3〜4週間</span>
+        </div>
+        <div class="phase-goal">🎯 目標：AIを使ってHP/LPを1枚完成させ、SEO記事を3本公開する</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 05</div>
+            <div class="step-icon">🌐</div>
+            <div class="step-title">AIでLP（1ページサイト）を作る</div>
+            <div class="step-desc">Claudeに「私の〇〇サービスのランディングページをHTMLで作って」と頼むだけ。コードが読めなくても「赤いボタンにして」と言えば直してくれる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「ターゲットは30代女性、サービスは〇〇です。問い合わせボタン付きのシンプルなLPをHTMLで作って。ファーストビューにキャッチコピーを入れて」</div>
+            </div>
+            <span class="step-tool">Claude</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 06</div>
+            <div class="step-icon">🔍</div>
+            <div class="step-title">キーワード調査をAIで実施</div>
+            <div class="step-desc">Perplexityで「〇〇業界で今検索されているキーワードを教えて」と聞くと、出典付きでトレンドキーワードを教えてくれる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「2025年にInstagramマーケターが検索しているキーワードTop10を、検索意図と一緒に教えて」</div>
+            </div>
+            <span class="step-tool">Perplexity</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 07</div>
+            <div class="step-icon">📝</div>
+            <div class="step-title">SEO記事をAIで3本書く</div>
+            <div class="step-desc">キーワードが決まったらClaudeで記事を生成。「〇〇というキーワードで2000字のSEO記事を書いて。H2見出し3つ、具体例と数字を入れて」と指示する。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「『Instagram 初心者 始め方』で検索上位を狙う2000字の記事を書いて。読者は30代の副業初心者。具体的な手順形式で」</div>
+            </div>
+            <span class="step-tool">Claude / Gemini</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 08</div>
+            <div class="step-icon">📊</div>
+            <div class="step-title">競合を5社AIで調査する</div>
+            <div class="step-desc">GenSparkかPerplexityに「〇〇業界の競合5社を調査して、強みと弱みをまとめて」と頼む。数時間かかっていた作業が10分で完成。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「日本のAI活用マーケティング支援会社を5社調査して、料金・サービス内容・強み・弱みを表形式でまとめて」</div>
+            </div>
+            <span class="step-tool">GenSpark + Perplexity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-connector">↓</div>
+
+      <!-- PHASE 2 -->
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-num">PHASE 2</span>
+          <span class="phase-title">SNSマーケティング × AI自動化</span>
+          <span class="phase-duration">3〜4週間</span>
+        </div>
+        <div class="phase-goal">🎯 目標：1ヶ月分のSNS投稿カレンダーをAIで作成し、フォロワー100人を達成する</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 09</div>
+            <div class="step-icon">🎯</div>
+            <div class="step-title">SNSのペルソナ・トーンをAIで設計</div>
+            <div class="step-desc">投稿のキャラクター設定をClaudeと一緒に作る。一度決めておけば毎回一貫した投稿が量産できる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「私のInstagramアカウントのペルソナを設計して。ターゲットは20〜30代の副業志望者。親しみやすく、でも専門的に見えるトーンで」</div>
+            </div>
+            <span class="step-tool">Claude</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 10</div>
+            <div class="step-icon">📅</div>
+            <div class="step-title">月30投稿を一括生成する</div>
+            <div class="step-desc">ペルソナ設定をClaudeに渡せば、30日分の投稿カレンダーを一気に生成できる。後は内容を微調整して予約投稿するだけ。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「上記のペルソナで、10月のInstagram投稿を30本作って。テーマは『AI活用術』『副業の始め方』『時短仕事術』を10本ずつ。各200文字以内」</div>
+            </div>
+            <span class="step-tool">Claude / Gemini</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 11</div>
+            <div class="step-icon">🎨</div>
+            <div class="step-title">AI画像で投稿ビジュアルを作成</div>
+            <div class="step-desc">ChatGPT Plus（DALL-E）かCanvaのAI機能で統一感のある投稿画像を生成。デザイン経験ゼロでも商用レベルのビジュアルが作れる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「ミニマルでおしゃれなInstagram投稿画像。背景はベージュ系、テキストは『AIで時短仕事術』、フォントは太字のサンセリフ」</div>
+            </div>
+            <span class="step-tool">ChatGPT Plus / Canva AI</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 12</div>
+            <div class="step-icon">📈</div>
+            <div class="step-title">バズ投稿パターンを分析・真似る</div>
+            <div class="step-desc">Perplexityで「インスタでバズる投稿の共通パターンは？」を調べ、GenSparkで競合アカウントを分析。成功パターンをAIに学習させる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「この競合投稿のパターンを分析して、私のアカウント向けにアレンジした投稿を5本作って」</div>
+            </div>
+            <span class="step-tool">Perplexity + GenSpark</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 13</div>
+            <div class="step-icon">📣</div>
+            <div class="step-title">プラットフォーム別の書き分け</div>
+            <div class="step-desc">同じネタでもInstagram・X・Threads・noteで最適な形が違う。一つのコンテンツを複数媒体に展開するリライトをAIに任せる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「この記事をInstagram投稿（200字）、Xポスト（140字）、Threadsのスレッド投稿（5連投）にそれぞれリライトして」</div>
+            </div>
+            <span class="step-tool">Claude / Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-connector">↓</div>
+
+      <!-- PHASE 3 -->
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-num">PHASE 3</span>
+          <span class="phase-title">ECサイト × AIプロダクト販売</span>
+          <span class="phase-duration">1〜2ヶ月</span>
+        </div>
+        <div class="phase-goal">🎯 目標：AIで作ったデジタル商品を1つ販売・初売上を立てる</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 14</div>
+            <div class="step-icon">💡</div>
+            <div class="step-title">売れるデジタル商品アイデアを出す</div>
+            <div class="step-desc">「自分の学んだこと」がそのまま商品になる。プロンプト集・テンプレート・ガイドブック・チェックリストはAIで即制作可能。</div>
+            <ul class="checklist">
+              <li>AIプロンプト集（SNS・LP・メール用）</li>
+              <li>Googleスプレッドシートテンプレート</li>
+              <li>業界特化の調査レポート</li>
+              <li>「〇〇始め方」完全ガイドPDF</li>
+            </ul>
+            <span class="step-tool">Claude</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 15</div>
+            <div class="step-icon">📦</div>
+            <div class="step-title">デジタル商品をAIで制作する</div>
+            <div class="step-desc">Claudeにコンテンツを生成させ、Geminiで校正、ChatGPTで表紙画像を生成。3つのAIを組み合わせれば1日で商品が完成する。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「Instagram運用初心者向けのプロンプト集を作って。投稿作成・コメント返信・プロフィール文の3カテゴリで各10個。使用例も入れて」</div>
+            </div>
+            <span class="step-tool">Claude + Gemini + ChatGPT</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 16</div>
+            <div class="step-icon">🛒</div>
+            <div class="step-title">ECプラットフォームに出品する</div>
+            <div class="step-desc">BASE・STORES・noteのいずれかに出品。商品説明文・タグ・価格設定もAIに相談しながら決める。初期費用ゼロで始められる。</div>
+            <ul class="checklist">
+              <li>商品説明文をClaudeで生成</li>
+              <li>価格設定はPerplexityで相場調査</li>
+              <li>タグ・カテゴリ設定もAIに提案させる</li>
+            </ul>
+            <span class="step-tool">Claude + Perplexity</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 17</div>
+            <div class="step-icon">🤖</div>
+            <div class="step-title">問い合わせ対応をAIで自動化</div>
+            <div class="step-desc">よくある質問をまとめたFAQをClaudeで作成。ChatGPTのカスタムGPTを使えばチャットボット形式の自動返答も無料で作れる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「私のデジタル商品のFAQを10項目作って。返金・使い方・対象者・購入方法について、丁寧な言葉で」</div>
+            </div>
+            <span class="step-tool">ChatGPT GPTs / Claude</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-connector">↓</div>
+
+      <!-- PHASE 4 -->
+      <div class="phase-block">
+        <div class="phase-header">
+          <span class="phase-num">PHASE 4</span>
+          <span class="phase-title">収益化 ＆ サービス化</span>
+          <span class="phase-duration">継続</span>
+        </div>
+        <div class="phase-goal">🎯 目標：月5万円以上の副収入を作り、法人向けAIコンサルサービスを1件受注する</div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 18</div>
+            <div class="step-icon">💼</div>
+            <div class="step-title">AI代行サービスをパッケージ化</div>
+            <div class="step-desc">LP制作・SNS運用・SEO記事制作をセット販売。自分ができることをAIが7割担うので、未経験でも「1人代理店」として機能できる。</div>
+            <ul class="checklist">
+              <li>SNS運用代行（月5〜10万）</li>
+              <li>LP制作パッケージ（5〜15万/件）</li>
+              <li>コンテンツ制作代行（月3〜10万）</li>
+            </ul>
+            <span class="step-tool">全ツール活用</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 19</div>
+            <div class="step-icon">📣</div>
+            <div class="step-title">学びの過程を発信してブランド化</div>
+            <div class="step-desc">「未経験からAIマーケターになった過程」は最高のコンテンツ。学びながら発信することで信頼・フォロワー・問い合わせを同時に獲得できる。</div>
+            <div class="prompt-example">
+              <div class="prompt-label">プロンプト例</div>
+              <div class="prompt-text">「今日AIで〇〇を試してわかったこと」を毎日1投稿。学びを等身大で発信することがバズの源泉になる。</div>
+            </div>
+            <span class="step-tool">Claude + Gemini</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 20</div>
+            <div class="step-icon">🔁</div>
+            <div class="step-title">MakeでAIツールを自動連携する</div>
+            <div class="step-desc">Make（旧Integromat・無料プランあり）を使えばAIツール同士を自動連携できる。「記事公開→SNS自動投稿」などを設定してフルオート化。</div>
+            <ul class="checklist">
+              <li>Perplexityでリサーチ→Claudeで記事生成</li>
+              <li>記事公開→Geminiで要約→SNS自動投稿</li>
+              <li>問い合わせ→AI自動返信→通知</li>
+            </ul>
+            <span class="step-tool">Make + AI各ツール</span>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 21</div>
+            <div class="step-icon">🎓</div>
+            <div class="step-title">AI活用講座・研修として売る</div>
+            <div class="step-desc">ここまでの経験がそのまま法人向け研修コンテンツになる。「AI未経験者向けマーケティング研修」は今最も需要が高いサービスの一つ。</div>
+            <ul class="checklist">
+              <li>スライド資料をGenSparkで自動生成</li>
+              <li>ワークブックをClaudeで作成</li>
+              <li>受講者向けプロンプト集を配布</li>
+            </ul>
+            <span class="step-tool">GenSpark + Claude</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== USECASES TAB ===== -->
+  <div class="section" id="usecases">
+    <div class="section-label">未経験からの参入シナリオ — ツール×ワークフロー</div>
+
+    <div class="usecase-grid">
+
+      <div class="usecase-card">
+        <div class="usecase-category web">Webマーケティング</div>
+        <div class="usecase-title">AIでLP・HPを即日納品</div>
+        <div class="usecase-desc">コード知識ゼロでも、ClaudeのArtifacts機能で商用レベルのHTMLランディングページを生成。「赤いボタンに変えて」「もっとシンプルに」と言えばその場で修正できる。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>Perplexityで競合LPを分析</div>
+          <div class="wf-step"><span class="wf-num">2</span>ClaudeにターゲットとUSPを伝えてHTML生成</div>
+          <div class="wf-step"><span class="wf-num">3</span>「〇〇を変えて」と対話しながら修正</div>
+          <div class="wf-step"><span class="wf-num">4</span>ChatGPTでキャッチコピーを20案生成・厳選</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">ChatGPT</span>
+          <span class="usecase-tool-tag">Perplexity</span>
+        </div>
+        <span class="income-badge starter">LP制作代行 5〜20万/件</span>
+      </div>
+
+      <div class="usecase-card">
+        <div class="usecase-category sns">SNS運用</div>
+        <div class="usecase-title">月30投稿を3時間で準備</div>
+        <div class="usecase-desc">ペルソナ設定さえすれば、1ヶ月分の投稿をClaudeで一括生成。画像はChatGPT・Canvaで量産。「SNS担当者1人分」の仕事をAIが代行してくれる。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>Claudeでアカウントのペルソナ・トーン設計</div>
+          <div class="wf-step"><span class="wf-num">2</span>月間テーマカレンダーを生成（30投稿分）</div>
+          <div class="wf-step"><span class="wf-num">3</span>ChatGPT DALL-EやCanvaで投稿画像を量産</div>
+          <div class="wf-step"><span class="wf-num">4</span>予約投稿ツールにセットして完了</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">ChatGPT Plus</span>
+          <span class="usecase-tool-tag">Canva AI</span>
+        </div>
+        <span class="income-badge starter">SNS運用代行 3〜15万/社・月</span>
+      </div>
+
+      <div class="usecase-card">
+        <div class="usecase-category ec">EC・デジタル販売</div>
+        <div class="usecase-title">デジタル商品をAIで量産販売</div>
+        <div class="usecase-desc">プロンプト集・テンプレート・ガイドブックをClaudeで制作してBASEやnoteで販売。在庫ゼロ・初期費用ゼロで始められる最速の収益化モデル。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>Perplexityで「何が売れているか」を調査</div>
+          <div class="wf-step"><span class="wf-num">2</span>Claudeでコンテンツを一気に生成</div>
+          <div class="wf-step"><span class="wf-num">3</span>Geminiで校正・品質チェック</div>
+          <div class="wf-step"><span class="wf-num">4</span>BASE・STORES・noteに出品</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">Gemini</span>
+          <span class="usecase-tool-tag">Perplexity</span>
+        </div>
+        <span class="income-badge growth">デジタル販売 月10〜50万（スケール可）</span>
+      </div>
+
+      <div class="usecase-card">
+        <div class="usecase-category ai">コンテンツSEO</div>
+        <div class="usecase-title">SEO記事を週5本・1人で量産</div>
+        <div class="usecase-desc">キーワード調査→記事生成→校正→公開まで全工程をAI化。ライター1人の代わりにAIが記事を書き、自分は構成とチェックに集中する分業スタイル。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>Perplexityでキーワード・競合記事を分析</div>
+          <div class="wf-step"><span class="wf-num">2</span>Claudeで2000字のSEO記事を生成</div>
+          <div class="wf-step"><span class="wf-num">3</span>Geminiで日本語校正・ファクトチェック</div>
+          <div class="wf-step"><span class="wf-num">4</span>WordPressに貼り付けて公開</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">Perplexity</span>
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">Gemini</span>
+        </div>
+        <span class="income-badge starter">SEO記事代行 1本5,000〜3万円</span>
+      </div>
+
+      <div class="usecase-card">
+        <div class="usecase-category web">Web広告</div>
+        <div class="usecase-title">広告コピーをABテスト量産</div>
+        <div class="usecase-desc">同一商品に対して30パターンの広告文を一瞬で生成。Meta広告・Google広告のABテストを高速回転し、勝ちパターンを見つけるスピードが経験者の10倍になる。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>GenSparkで競合広告文を自動収集</div>
+          <div class="wf-step"><span class="wf-num">2</span>Claudeで30パターンのコピーを一括生成</div>
+          <div class="wf-step"><span class="wf-num">3</span>Meta/Google広告にセット・配信開始</div>
+          <div class="wf-step"><span class="wf-num">4</span>勝ちコピーをGeminiで分析・次の案に活かす</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">GenSpark</span>
+          <span class="usecase-tool-tag">Gemini</span>
+        </div>
+        <span class="income-badge growth">広告運用代行 月15〜50万</span>
+      </div>
+
+      <div class="usecase-card">
+        <div class="usecase-category ai">AI研修・教育</div>
+        <div class="usecase-title">AI活用講座をサービス化</div>
+        <div class="usecase-desc">自分が学んだAI活用ノウハウをそのまま教材化。法人向けAI研修・個人向けオンライン講座として販売。「学びながら売る」最も再現性の高いビジネスモデル。</div>
+        <div class="workflow-steps">
+          <div class="wf-step"><span class="wf-num">1</span>GenSparkで研修スライドを自動生成</div>
+          <div class="wf-step"><span class="wf-num">2</span>Claudeでワークブック・演習問題を作成</div>
+          <div class="wf-step"><span class="wf-num">3</span>SNSで「学びの過程」を発信し集客</div>
+          <div class="wf-step"><span class="wf-num">4</span>法人・個人向けに講座を展開</div>
+        </div>
+        <div class="usecase-tools">
+          <span class="usecase-tool-tag">GenSpark</span>
+          <span class="usecase-tool-tag">Claude</span>
+          <span class="usecase-tool-tag">Gemini</span>
+        </div>
+        <span class="income-badge scale">法人研修 月50〜200万</span>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 28px; padding: 20px 24px; background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08)); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px;">
+      <p style="font-size: 13px; color: #a5b4fc; font-weight: 700; margin-bottom: 8px;">⚡ 未経験だからこその最大の強み</p>
+      <p style="font-size: 13px; color: #94a3b8; line-height: 1.85;">
+        経験者は「従来の方法にAIを足す」思考をする。あなたは最初から「AIを前提に設計する」ことができる。この違いが2025年において圧倒的な競争優位になります。「何も知らない」は弱点ではなく、古い常識に縛られないという最大の武器です。
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== FAQ TAB ===== -->
+  <div class="section" id="faq">
+    <div class="section-label">完全未経験者からよくある疑問</div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          AIって本当に初心者でも使えますか？難しくないですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          全く難しくありません。AIへの指示は「普通の日本語で話しかけるだけ」です。キーボードが打てれば今すぐ使えます。最初は「こんなこと聞いていいの？」と思うくらい素朴な質問から始めてOK。AIは何度聞いても怒りません。間違えたら「やり直して」と言えばいいだけです。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          どのツールから始めればいいですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          すでにGoogleアカウントをお持ちであれば「Gemini」が最初の1本としておすすめです。追加登録不要で今すぐ使えて、GmailやGoogleドキュメントとも連携できます。慣れてきたらClaudeを使ってLP・記事作成を試してみましょう。焦らず1ツールずつ深めていくのが最も効率的です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          無料でどこまでできますか？課金は必要ですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          基礎習得〜Phase 1（Webマーケ基礎）までは完全無料で進められます。Gemini・Perplexity・GenSparkは無料版でも十分実用的。ChatGPTとClaudeの無料版は1日の利用制限があるため、毎日使うようになったら月$20（約3,000円）のどちらかに課金するのがおすすめです。最初の1〜2週間は無料のまま試してから判断しましょう。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          AIが出した内容は信用していいですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          100%信用してはいけません。AIは自信を持って間違えることがあります（「ハルシネーション」と呼ばれる現象）。特に数字・固有名詞・最新情報は必ずPerplexityや公式サイトで確認してください。AIを「下書きを作るアシスタント」として使い、最終判断は自分でするのが正しい使い方です。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          AIで作ったコンテンツをそのまま使っていいですか？著作権は大丈夫ですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          AIが生成したテキストや画像の著作権については各国・各プラットフォームで議論中ですが、現状では商用利用を認めているツールがほとんどです（ChatGPT・Claude・Gemini・Perplexityは商用利用OK）。ただし「そのままコピペ」ではなく自分なりに手を加えること、他者の著作物をAIに学習させて生成させないことを守れば問題ありません。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          個人情報や機密情報をAIに入れても大丈夫ですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          原則として、個人情報（氏名・住所・電話番号など）や社外秘の情報はAIに入力しないことを強くおすすめします。各ツールの設定で「チャット履歴をトレーニングに使わない」オプションをONにすることも有効です。プロプランのClaudeやChatGPT Teamは企業向けのプライバシー保護が強化されています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          AIに仕事を奪われませんか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          「AIを使わない人の仕事」は奪われますが、「AIを使いこなす人の仕事」は増えます。このロードマップを学ぶ目的は「AIを使う側」になること。今から始めることで、AIが苦手な多くの人の仕事を代行する立場になれます。未経験だからこそ、今が最大のチャンスです。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          プログラミングやデザインの知識が必要ですか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          必要ありません。このロードマップはプログラミング・デザイン・マーケティング未経験を前提に設計しています。ClaudeはHTMLをそのまま生成してくれるので、コードを理解する必要はありません。「見た目を変えたい」と日本語で伝えれば、AIが修正してくれます。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>AI Skill Roadmap 2025 — 未経験からAIマーケターへ</p>
+  </footer>
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(name).classList.add('active');
+    const idx = ['tools','roadmap','usecases','faq'].indexOf(name);
+    document.querySelectorAll('.tab')[idx].classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
